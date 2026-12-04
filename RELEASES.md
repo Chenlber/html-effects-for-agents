@@ -79,8 +79,28 @@ SSHPASS='<口令>' bash tools/release.sh tag v0.3.1-xxx               # 部署�
 
 ---
 
+## 版本管理已迁移到 git（2026-12-04 16:3x）
+
+用户确认「版本管理通过 git 来」，仓库已建立并完成首次推送。
+
+| 项 | 值 |
+|---|---|
+| 仓库 | https://github.com/Chenlber/html-effects-for-agents （公开，默认分支 `main`） |
+| 本地仓库根 | `effects-repo/`（`git init` 在此目录，**不是**工作区根） |
+| 首次提交 | `203f43c` — `Initial import: AI-native web effects repo (9 furniture SKUs, dual views, build/verify toolchain)` |
+| 入库 | 77 个文件：`.gitignore`、`RELEASES.md`、`content/`（67）、`deploy/`（1）、`tools/`（7），约 2.3 MB |
+| 排除 | `dist/`（构建产物，`tools/build.py` 可重建）、`releases/`（快照与 tar.gz）、`*.bak.*`、`.DS_Store`、`__pycache__` |
+| 未纳入 | 工作区根的 `PRD-v0.1/0.2/0.3.md`、`web-glossary/`（旧词典站）、`dsh-case/`（另一条会话线）、`.workbuddy/` |
+| 推送凭据 | 仓库级 `credential.helper` 从环境变量 `GITHUB_TOKEN` 读取，仅存本地 `.git/config`，不入库、不落盘明文令牌 |
+
+**职责划分**：git 管代码版本；服务器 `/var/www/releases/<tag>/` 管「可一键回退的线上部署状态」。两者不互相替代，`release.sh` 继续用于服务器回退。`v0.3.0-furniture-9sku` 快照与 `CURRENT` 均未改动。
+
+**尚未打 git tag**：当前 `main` 已包含「人视图补专业名词」这次增量，内容与 `v0.3.0-furniture-9sku` 快照不同；直接补打同名 annotated tag 会造成语义冲突。待用户确认新 tag 名后再打。
+
+---
+
 ## 备注
 
-- 若后续把工作区 `git init` 并纳入版本管理，可以再补打一个同名 annotated git tag（`git tag -a v0.3.0-furniture-9sku -m ...`）作为代码层锚点，与这里的部署快照互补。当前未擅自初始化仓库。
+- git 化之后，若要把部署快照锚定到代码层，建议用**新名字**打 annotated git tag（例如 `v0.3.1-human-term-label`），不要复用 `v0.3.0-furniture-9sku`。
 - 每次部署新版本后建议立刻 `tag <新名字>`，并先在预发或低峰执行 `check`。
 - 域名 / HTTPS 确定后，`llms.txt` 的绝对 URL 会变，届时新 tag 需在 manifest 中记录新的 `site_url`。
