@@ -95,12 +95,14 @@ SSHPASS='<口令>' bash tools/release.sh tag v0.3.1-xxx               # 部署�
 
 **职责划分**：git 管代码版本；服务器 `/var/www/releases/<tag>/` 管「可一键回退的线上部署状态」。两者不互相替代，`release.sh` 继续用于服务器回退。`v0.3.0-furniture-9sku` 快照与 `CURRENT` 均未改动。
 
-**尚未打 git tag**：当前 `main` 已包含「人视图补专业名词」这次增量，内容与 `v0.3.0-furniture-9sku` 快照不同；直接补打同名 annotated tag 会造成语义冲突。待用户确认新 tag 名后再打。
+**代码层 tag：`v0.3.1-human-term-label`**（annotated，指向当前 `main`）。当前 `main` 已包含「人视图补专业名词」这次增量，内容与服务器 `v0.3.0-furniture-9sku` 快照不同，因此**没有复用旧 tag 名**；两者分别标记代码层与线上部署层，不要求一一对应。
+
+**公开 commit 作者**：统一为 `lukatai <tcg0327wyf1229@163.com>`（用户指定），已重写首次导入以来的全部 commit 并 force push；仓库级 `git config user.email` 同步设为该邮箱，后续提交自动沿用。
 
 ---
 
 ## 备注
 
-- git 化之后，若要把部署快照锚定到代码层，建议用**新名字**打 annotated git tag（例如 `v0.3.1-human-term-label`），不要复用 `v0.3.0-furniture-9sku`。
+- git 化之后，代码层 tag 用 `v0.3.x-*` 递增命名，不要复用服务器部署快照的 `v0.3.0-furniture-9sku`。
 - 每次部署新版本后建议立刻 `tag <新名字>`，并先在预发或低峰执行 `check`。
 - 域名 / HTTPS 确定后，`llms.txt` 的绝对 URL 会变，届时新 tag 需在 manifest 中记录新的 `site_url`。
