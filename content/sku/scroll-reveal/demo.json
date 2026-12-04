@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "id": "scroll-reveal",
+  "slug": "scroll-reveal",
+  "name_term": "滚动渐显",
+  "name_human": "滚到哪儿，哪块细节才浮出来",
+  "aliases": [
+    "滚动渐显",
+    "scroll reveal",
+    "淡入上浮",
+    "进入视口才出现",
+    "IntersectionObserver 动画",
+    "渐次浮现",
+    "ChatGPT 式滚动出现"
+  ],
+  "human": {
+    "category_style": "克制",
+    "one_liner": "滚到哪儿，哪块才浮出",
+    "preview_url": "/sku/scroll-reveal/demo.html"
+  },
+  "ai": {
+    "slot": "scroll",
+    "trigger": "元素进入滚动进度阈值（卡片预览内按进度自动依次播放）",
+    "states": {
+      "initial": "材质块透明、下移 34px、底部被裁切",
+      "on": "达到阈值后透明度 / 位移 / 裁切同时过渡",
+      "final": "三块全部定格，计数显示 03 / 03"
+    },
+    "visual_features": [
+      "渐次浮现",
+      "上浮位移",
+      "裁切揭示",
+      "节奏分组"
+    ],
+    "use_when": [
+      "材质与工艺说明",
+      "功能点罗列",
+      "长页分段"
+    ],
+    "not_when": [
+      "首屏关键信息",
+      "需要立即操作的控件",
+      "同一屏重复使用"
+    ]
+  },
+  "source_url": "/sku/scroll-reveal/source.html",
+  "prompt_url": "/sku/scroll-reveal/prompt.md",
+  "prompt_text": "目标效果：滚到哪儿，哪块细节才浮出来；视觉特征为 渐次浮现、上浮位移、裁切揭示、节奏分组。\n触发条件：元素进入滚动进度阈值（卡片预览内按进度自动依次播放）；状态：材质块透明、下移 34px、底部被裁切 → 达到阈值后透明度 / 位移 / 裁切同时过渡 → 三块全部定格，计数显示 03 / 03。\n技术约束：单文件 HTML + 原生 CSS/JS，无框架、无外部字体、无外链 CDN、桌面端视口；效果由 阈值判定 + CSS transition(opacity / translateY / clip-path) 驱动；需同时支持「被 iframe 嵌入时自动往返播放」与「独立打开时响应真实滚动 / 悬停」两种模式。\n视觉语境：虚构家具品牌「栖物 QIWU」——米白纸感底、白蜡木 / 亚麻 / 墨绿、朱砂点缀、8px 圆角、400/700 两档字重；宜家式「白底产品主图 + 生活场景图」交替，但只借鉴版式结构，不使用其图片或商标。使用自由许可家居摄影，逐图作者与许可证见 demo.json 的 assets[] 与 /attribution.md。\n输出格式：一个可直接打开运行的完整 HTML 文件，代码干净可整段复制。\n参考实现：/sku/scroll-reveal/source.html（仅供对齐效果，不要求逐行照抄）。",
+  "license": "代码 CC0-1.0；摄影素材逐项声明于 assets[]（Wikimedia Commons / CC0、CC BY 2.0，见 /attribution.md）",
+  "examples": [],
+  "assets": [
+    "wood-grain",
+    "chair-detail",
+    "vase"
+  ],
+  "order": 5,
+  "journey": "05 材质 · 木纹 / 髹漆 / 陶土依次浮出",
+  "viewport": "desktop-only",
+  "published_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "urls": {
+    "human": "/sku/scroll-reveal/",
+    "ai": "/sku/scroll-reveal/ai/",
+    "demo": "/sku/scroll-reveal/demo.html",
+    "json": "/sku/scroll-reveal/demo.json"
+  }
+}

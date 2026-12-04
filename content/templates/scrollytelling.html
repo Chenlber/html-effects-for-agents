@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栖物 QIWU · 一把椅子的三幕</title>
+{{KIT_CSS}}
+<style>
+  .scene{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center;will-change:opacity,transform}
+  .scene::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,32,28,.9),rgba(24,32,28,.5) 58%,rgba(24,32,28,.28))}
+  .scene.s1{background-image:url(../../assets/img/wood-grain.webp)}
+  .scene.s2{background-image:url(../../assets/img/craft.webp)}
+  .scene.s3{background-image:url(../../assets/img/room-loft.webp)}
+  .product{position:absolute;right:8%;bottom:13%;width:25%;height:46%;border-radius:8px;background-image:url(../../assets/img/chair-ebony.webp);background-size:cover;background-position:center;opacity:0;transition:opacity .6s var(--ease);box-shadow:0 22px 60px rgba(0,0,0,.3)}
+  .chapter{position:absolute;left:7%;bottom:18%;z-index:5;color:var(--paper);width:42%}
+  .chapter .no{font-size:11px;letter-spacing:.3em;color:#d9b58c}
+  .chapter h1{margin:16px 0 0;font-size:clamp(38px,5vw,76px);font-weight:400;letter-spacing:.12em;line-height:1.2}
+  .chapter p{margin:20px 0 0;font-size:clamp(13px,1.35vw,19px);line-height:1.9;color:rgba(242,237,228,.82)}
+  .rail{position:absolute;right:7%;top:30%;z-index:6;display:flex;flex-direction:column;gap:26px}
+  .rail .dot{width:8px;height:8px;border-radius:50%;border:1px solid rgba(242,237,228,.6);transition:background .35s var(--ease),transform .35s var(--ease)}
+  .rail .dot.on{background:#d9b58c;transform:scale(1.7)}
+  .q-top{background:transparent;border-bottom-color:rgba(242,237,228,.28)}
+  .q-top .q-brand,.q-top .q-nav,.q-top .q-brand small{color:var(--paper)}
+  .q-foot{color:rgba(242,237,228,.72)}
+</style>
+</head>
+<body>
+<div class="q-stage">
+  <div class="scene s1" data-i="0"></div><div class="scene s2" data-i="1"></div><div class="scene s3" data-i="2"></div>
+  <div class="q-top"><div class="q-brand">栖物<small>QIWU OBJECTS</small></div><div class="q-nav">器物　／　坐具　／　灯具</div><div class="q-issue">ISSUE 001 · 2026 秋</div></div>
+  <div class="product" id="product"></div>
+  <div class="chapter"><div class="no" id="no">CHAPTER 01 / 03</div><h1 id="title">一块木头的来处</h1><p id="text">从林场到工坊，只挑顺纹的白蜡木。年轮密一点的，留作骨架。</p></div>
+  <div class="rail" id="rail"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+  <div class="q-foot"><span>栖物 QIWU OBJECTS</span><span>SCROLL TO READ THE STORY ↓</span></div>
+  <!-- DEMO_ONLY_START -->
+  <div class="q-badge" id="badge">CHAPTER 1/3</div>
+  <!-- DEMO_ONLY_END -->
+</div>
+<div class="q-scroll" style="height:340vh"></div>
+{{KIT_JS}}
+<script>
+  var CH=[
+    {t:'一块木头的来处',p:'从林场到工坊，只挑顺纹的白蜡木。年轮密一点的，留作骨架。'},
+    {t:'慢下来的三遍漆',p:'打磨、上漆、等它干透，再打磨。手艺没有捷径，只有次数。'},
+    {t:'回到有光的屋里',p:'最后它不在展台上，而在窗边、餐桌旁，被一个人坐了很多年。'}
+  ];
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var dots=[].slice.call(document.querySelectorAll('.rail .dot'));
+  var no=document.getElementById('no'),title=document.getElementById('title'),text=document.getElementById('text');
+  var product=document.getElementById('product'),badge=document.getElementById('badge');
+  var cur=-1;
+  DemoKit.start({
+    miniDuration:9000, reducedFrame:.83,
+    onFrame:function(p){
+      var pos=p*3;
+      scenes.forEach(function(s,i){
+        var d=Math.abs(pos-(i+.5));
+        var o=Math.max(0,Math.min(1,1.45-d*1.8));
+        s.style.opacity=o;
+        s.style.transform='scale('+(1.08-o*.08)+')';
+      });
+      var active=Math.max(0,Math.min(2,Math.floor(pos)));
+      if(active!==cur){
+        cur=active; var c=CH[active];
+        no.textContent='CHAPTER 0'+(active+1)+' / 03';
+        title.textContent=c.t; text.textContent=c.p;
+        dots.forEach(function(d,i){d.classList.toggle('on',i===active);});
+        product.style.opacity=active===2?'1':'0';
+        if(badge) badge.textContent='CHAPTER '+(active+1)+'/3';
+      }
+    }
+  });
+</script>
+</body>
+</html>

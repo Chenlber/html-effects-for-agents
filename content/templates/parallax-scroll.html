@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栖物 QIWU · 一层一层地走近</title>
+{{KIT_CSS}}
+<style>
+  .far{position:absolute;inset:-12% -4%;background-image:url(../../assets/img/room-loft.webp);background-size:cover;background-position:center}
+  .far::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(28,38,33,.78),rgba(28,38,33,.28) 62%,rgba(28,38,33,.55))}
+  .grain{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,rgba(242,237,228,.05) 1px,transparent 1px);background-size:90px 100%}
+  .copy{position:absolute;left:7%;top:27%;z-index:3;width:40%;color:var(--paper)}
+  .copy .q-kicker{color:#d9b58c}
+  .copy .q-title{font-size:clamp(46px,5.6vw,84px);margin:20px 0 0}
+  .copy .q-sub{color:rgba(242,237,228,.78);font-size:clamp(13px,1.3vw,18px);margin-top:22px}
+  .copy .q-rule{background:#d9b58c;margin:32px 0}
+  .mid{position:absolute;right:19%;top:22%;z-index:2;width:34%;height:52%;border:8px solid rgba(255,253,249,.9);border-radius:8px;background-image:url(../../assets/img/room-sun.webp);background-size:cover;background-position:center;box-shadow:0 26px 70px rgba(0,0,0,.3)}
+  .mid .q-plate{position:absolute;left:-8px;bottom:-34px;color:var(--paper);letter-spacing:.2em}
+  .near{position:absolute;right:6%;bottom:10%;z-index:4;width:24%;height:46%;border-radius:8px;background-image:url(../../assets/img/chair-ebony.webp);background-size:cover;background-position:center;background-color:#fffdf9;box-shadow:0 26px 70px rgba(0,0,0,.32)}
+  .near .q-plate{position:absolute;right:14px;bottom:12px;background:rgba(255,253,249,.92);padding:8px 11px;border-radius:4px}
+  .q-top{background:transparent;border-bottom-color:rgba(242,237,228,.28);color:var(--paper)}
+  .q-top .q-brand,.q-top .q-nav,.q-top .q-brand small{color:var(--paper)}
+  .q-foot{color:rgba(242,237,228,.7)}
+</style>
+</head>
+<body>
+<div class="q-stage">
+  <div class="far" id="far"></div><div class="grain"></div>
+  <div class="q-top"><div class="q-brand">栖物<small>QIWU OBJECTS</small></div><div class="q-nav">器物　／　坐具　／　灯具</div><div class="q-issue">ISSUE 001 · 2026 秋</div></div>
+  <div class="copy" id="copy">
+    <div class="q-kicker">THE WORKSHOP SERIES</div>
+    <h1 class="q-title">一层一层<br>地走近</h1>
+    <div class="q-rule"></div>
+    <div class="q-sub">远景是屋子，中景是光，<br>近处是一把可以坐很久的椅子。</div>
+  </div>
+  <div class="mid q-photo" id="mid"><div class="q-plate">02 / 光与木</div></div>
+  <div class="near q-photo" id="near"><div class="q-plate">QIWU / SEAT 001<b>叠峦椅</b></div></div>
+  <div class="q-foot"><span>栖物 QIWU OBJECTS</span><span>SCROLL TO EXPLORE ↓</span></div>
+  <!-- DEMO_ONLY_START -->
+  <div class="q-badge" id="badge">DEPTH 0%</div>
+  <!-- DEMO_ONLY_END -->
+</div>
+<div class="q-scroll"></div>
+{{KIT_JS}}
+<script>
+  var far=document.getElementById('far'), mid=document.getElementById('mid'), near=document.getElementById('near');
+  var copy=document.getElementById('copy'), badge=document.getElementById('badge');
+  DemoKit.start({
+    miniDuration:6200, reducedFrame:.55,
+    onFrame:function(p){
+      far.style.transform='translateY('+(p*-38)+'px) scale(1.04)';
+      mid.style.transform='translateY('+(p*-118)+'px)';
+      near.style.transform='translateY('+(p*-238)+'px)';
+      copy.style.transform='translateY('+(p*-26)+'px)';
+      far.style.filter='brightness('+(.9+p*.16)+')';
+      if(badge) badge.textContent='DEPTH '+Math.round(p*100)+'%';
+    }
+  });
+</script>
+</body>
+</html>

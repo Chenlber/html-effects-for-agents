@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栖物 QIWU · 材质细节</title>
+{{KIT_CSS}}
+<style>
+  .left{position:absolute;left:6%;top:22%;width:32%;z-index:4}
+  .left .q-title{font-size:clamp(36px,4.2vw,64px);margin-top:18px}
+  .left .q-sub{font-size:14px;margin-top:20px}
+  .left .q-rule{margin:30px 0}
+  .left .idx{font-size:11px;letter-spacing:.26em;color:var(--vermilion)}
+  .stack{position:absolute;right:6%;top:16%;bottom:11%;width:52%;z-index:3;display:flex;flex-direction:column;gap:2.4%}
+  .mat{flex:1;display:flex;gap:3%;align-items:stretch;opacity:0;transform:translateY(34px);clip-path:inset(0 0 12% 0);transition:opacity .7s var(--ease),transform .7s var(--ease),clip-path .7s var(--ease)}
+  .mat.in{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}
+  .mat .pic{flex:0 0 44%;border-radius:8px;background-size:cover;background-position:center}
+  .mat .txt{flex:1;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);padding:0 4%}
+  .mat .txt .no{font-size:10px;letter-spacing:.26em;color:var(--vermilion)}
+  .mat .txt b{display:block;margin:12px 0 8px;font-size:clamp(18px,1.9vw,26px);font-weight:400;letter-spacing:.14em}
+  .mat .txt span{font-size:12px;line-height:1.9;color:var(--ink2)}
+  .q-top{background:transparent;border-bottom:0}
+</style>
+</head>
+<body>
+<div class="q-stage">
+  <div class="q-top"><div class="q-brand">栖物<small>QIWU OBJECTS</small></div><div class="q-nav">器物　／　坐具　／　灯具</div><div class="q-issue">ISSUE 001 · 2026 秋</div></div>
+  <div class="left">
+    <div class="q-kicker">MATERIAL NOTES</div>
+    <h1 class="q-title">看得见的<br>材质</h1>
+    <div class="q-rule"></div>
+    <div class="q-sub">木纹、织物与陶土，<br>滚动到哪里，就讲到哪里。</div>
+    <div class="idx" id="idx" style="margin-top:30px">00 / 03</div>
+  </div>
+  <div class="stack" id="stack">
+    <div class="mat" data-t=".08"><div class="pic q-photo" style="background-image:url(../../assets/img/wood-grain.webp)"></div><div class="txt"><div class="no">01 / WOOD</div><b>白蜡木 · 顺纹</b><span>顺纹开料，不上厚漆。摸得到年轮的方向，也看得到手工打磨留下的细微起伏。</span></div></div>
+    <div class="mat" data-t=".40"><div class="pic q-photo" style="background-image:url(../../assets/img/chair-detail.webp)"></div><div class="txt"><div class="no">02 / LACQUER</div><b>朱漆 · 三遍</b><span>曲木骨架髹三遍薄漆，每一遍都等它干透。边缘的颜色比中间深一点，这是手工的痕迹。</span></div></div>
+    <div class="mat" data-t=".68"><div class="pic q-photo" style="background-image:url(../../assets/img/vase.webp)"></div><div class="txt"><div class="no">03 / CLAY</div><b>素瓶 · 手拉坯</b><span>不上釉的陶，留一点呼吸。和木、麻放在一起，颜色自己就安静下来。</span></div></div>
+  </div>
+  <div class="q-foot"><span>栖物 QIWU OBJECTS</span><span>MADE SLOWLY, KEPT LONG</span></div>
+  <!-- DEMO_ONLY_START -->
+  <div class="q-badge" id="badge">REVEAL 0/3</div>
+  <!-- DEMO_ONLY_END -->
+</div>
+<div class="q-scroll"></div>
+{{KIT_JS}}
+<script>
+  var mats=[].slice.call(document.querySelectorAll('.mat'));
+  var idx=document.getElementById('idx'),badge=document.getElementById('badge');
+  DemoKit.start({
+    miniDuration:6600, reducedFrame:1,
+    onFrame:function(p){
+      var n=0;
+      mats.forEach(function(m){
+        var on=p>+m.getAttribute('data-t');
+        m.classList.toggle('in',on);
+        if(on) n++;
+      });
+      idx.textContent='0'+n+' / 03';
+      if(badge) badge.textContent='REVEAL '+n+'/3';
+    }
+  });
+</script>
+</body>
+</html>

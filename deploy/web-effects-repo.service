@@ -1,0 +1,15 @@
+[Unit]
+Description=Web Effects Repository (AI-native) static site
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/web-effects-repo
+ExecStart=/usr/bin/python3 /var/www/serve-static.py /var/www/web-effects-repo 3000
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

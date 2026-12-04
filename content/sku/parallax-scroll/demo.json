@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1",
+  "id": "parallax-scroll",
+  "slug": "parallax-scroll",
+  "name_term": "视差滚动",
+  "name_human": "滚动时背景慢慢追上来",
+  "aliases": [
+    "视差滚动",
+    "parallax",
+    "分层滚动",
+    "背景滞后滚动",
+    "滚动纵深",
+    "多层背景不同速度",
+    "Firewatch 式视差"
+  ],
+  "human": {
+    "category_style": "克制",
+    "one_liner": "背景比内容慢半拍",
+    "preview_url": "/sku/parallax-scroll/demo.html"
+  },
+  "ai": {
+    "slot": "scroll",
+    "trigger": "整页滚动进度；卡片预览内为自动往返循环",
+    "states": {
+      "initial": "远 / 中 / 近三层对齐，静止",
+      "on": "滚动过程中三层以不同速率向上位移，近层最快",
+      "final": "停止滚动后保持相对位移，形成定格纵深"
+    },
+    "visual_features": [
+      "层次感",
+      "纵深",
+      "背景滞后",
+      "多层位移",
+      "摄影场景"
+    ],
+    "use_when": [
+      "品牌首屏 hero",
+      "叙事长页",
+      "产品发布页"
+    ],
+    "not_when": [
+      "信息密度高的列表页",
+      "表单与操作区",
+      "需要精确定位的界面"
+    ]
+  },
+  "source_url": "/sku/parallax-scroll/source.html",
+  "prompt_url": "/sku/parallax-scroll/prompt.md",
+  "prompt_text": "目标效果：滚动时背景慢慢追上来；视觉特征为 层次感、纵深、背景滞后、多层位移、摄影场景。\n触发条件：整页滚动进度；卡片预览内为自动往返循环；状态：远 / 中 / 近三层对齐，静止 → 滚动过程中三层以不同速率向上位移，近层最快 → 停止滚动后保持相对位移，形成定格纵深。\n技术约束：单文件 HTML + 原生 CSS/JS，无框架、无外部字体、无外链 CDN、桌面端视口；效果由 按滚动进度给三个图层不同 translateY 系数（0.25 / 0.8 / 1.6） 驱动；需同时支持「被 iframe 嵌入时自动往返播放」与「独立打开时响应真实滚动 / 悬停」两种模式。\n视觉语境：虚构家具品牌「栖物 QIWU」——米白纸感底、白蜡木 / 亚麻 / 墨绿、朱砂点缀、8px 圆角、400/700 两档字重；宜家式「白底产品主图 + 生活场景图」交替，但只借鉴版式结构，不使用其图片或商标。使用自由许可家居摄影，逐图作者与许可证见 demo.json 的 assets[] 与 /attribution.md。\n输出格式：一个可直接打开运行的完整 HTML 文件，代码干净可整段复制。\n参考实现：/sku/parallax-scroll/source.html（仅供对齐效果，不要求逐行照抄）。",
+  "license": "代码 CC0-1.0；摄影素材逐项声明于 assets[]（Wikimedia Commons / CC0、CC BY 2.0，见 /attribution.md）",
+  "examples": [],
+  "assets": [
+    "room-loft",
+    "room-sun",
+    "chair-ebony"
+  ],
+  "order": 2,
+  "journey": "02 首屏 · 远景 / 工坊 / 产品三层不同速度",
+  "viewport": "desktop-only",
+  "published_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "urls": {
+    "human": "/sku/parallax-scroll/",
+    "ai": "/sku/parallax-scroll/ai/",
+    "demo": "/sku/parallax-scroll/demo.html",
+    "json": "/sku/parallax-scroll/demo.json"
+  }
+}

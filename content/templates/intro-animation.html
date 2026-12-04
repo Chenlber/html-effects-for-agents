@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栖物 QIWU · 进站开场</title>
+{{KIT_CSS}}
+<style>
+  .scene{position:absolute;inset:0;background-image:url(../../assets/img/room-loft.webp);background-size:cover;background-position:center}
+  .scene::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(242,237,228,.92) 0%,rgba(242,237,228,.68) 42%,rgba(242,237,228,.05) 100%)}
+  .hero{position:absolute;left:6%;top:26%;z-index:2;width:44%}
+  .hero .q-title{font-size:clamp(48px,6vw,88px)}
+  .hero .q-sub{font-size:clamp(13px,1.3vw,19px);margin-top:22px}
+  .hero .q-rule{margin:34px 0 26px}
+  .product{position:absolute;right:6%;bottom:12%;z-index:3;width:26%;height:52%;background-image:url(../../assets/img/chair-ebony.webp);background-size:cover;background-position:center;border-radius:8px;box-shadow:0 22px 60px rgba(34,42,38,.16)}
+  .product .q-plate{position:absolute;left:16px;bottom:14px;background:rgba(255,253,249,.9);padding:9px 12px;border-radius:4px}
+  .intro{position:absolute;inset:0;z-index:8;background:var(--green);display:grid;place-items:center}
+  .intro .mark{position:relative;font-size:clamp(72px,10vw,150px);letter-spacing:.3em;font-weight:700;line-height:1.1;color:transparent;-webkit-text-stroke:1px rgba(242,237,228,.55)}
+  .intro .fill{position:absolute;inset:0;color:var(--paper);-webkit-text-stroke:0;clip-path:inset(0 100% 0 0)}
+  .intro .en{margin-top:20px;text-align:center;font-size:11px;letter-spacing:.5em;color:rgba(242,237,228,.62)}
+  .intro .bar{width:120px;height:1px;background:rgba(242,237,228,.35);margin:26px auto 0}
+  .intro .bar i{display:block;height:1px;background:var(--paper);width:0}
+  .q-top{z-index:9}
+</style>
+</head>
+<body>
+<div class="q-stage">
+  <div class="scene" id="scene"></div>
+  <div class="q-top"><div class="q-brand">栖物<small>QIWU OBJECTS</small></div><div class="q-nav">器物　／　坐具　／　灯具</div><div class="q-issue">ISSUE 001 · 2026 秋</div></div>
+  <div class="hero" id="hero">
+    <div class="q-kicker">NEW SEASON</div>
+    <h1 class="q-title">把日子<br>坐慢一点</h1>
+    <div class="q-rule"></div>
+    <div class="q-sub">白蜡木、亚麻与一点点光。<br>为长久使用而做的家具。</div>
+  </div>
+  <div class="product q-photo" id="product"><div class="q-plate">QIWU / SEAT 001<b>叠峦椅</b></div></div>
+  <div class="q-foot"><span>栖物 QIWU OBJECTS</span><span>MADE SLOWLY, KEPT LONG</span></div>
+  <div class="intro" id="intro">
+    <div>
+      <div class="mark" id="mark">栖物<span class="fill" id="fill">栖物</span></div>
+      <div class="en">QIWU OBJECTS · EST. 2019</div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+  <!-- DEMO_ONLY_START -->
+  <div class="q-badge" id="badge">INTRO 0%</div>
+  <!-- DEMO_ONLY_END -->
+</div>
+{{KIT_JS}}
+<script>
+  var intro=document.getElementById('intro'), fill=document.getElementById('fill'), bar=document.getElementById('bar');
+  var scene=document.getElementById('scene'), hero=document.getElementById('hero'), product=document.getElementById('product');
+  var badge=document.getElementById('badge');
+  var t0=performance.now();
+  DemoKit.start({
+    miniDuration:5200, reducedFrame:1,
+    progress:function(){ return Math.min(1,(performance.now()-t0)/2600); },
+    onFrame:function(p){
+      intro.style.transform='translateY('+(-p*100)+'%)';
+      intro.style.opacity=p>.92?(1-(p-.92)/.08):1;
+      fill.style.clipPath='inset(0 '+((1-Math.min(1,p/.55))*100)+'% 0 0)';
+      bar.style.width=(Math.min(1,p/.8)*100)+'%';
+      scene.style.transform='scale('+(1.09-p*.09)+')';
+      hero.style.transform='translateY('+((1-p)*26)+'px)';
+      hero.style.opacity=Math.min(1,p*2.2);
+      product.style.transform='translateY('+((1-p)*34)+'px)';
+      product.style.opacity=Math.min(1,p*2.2);
+      if(badge) badge.textContent='INTRO '+Math.round(p*100)+'%';
+    }
+  });
+</script>
+</body>
+</html>

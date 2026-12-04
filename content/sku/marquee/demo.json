@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "id": "marquee",
+  "slug": "marquee",
+  "name_term": "跑马灯",
+  "name_human": "名字和照片从右往左，一直慢慢走",
+  "aliases": [
+    "跑马灯",
+    "marquee",
+    "无限滚动条",
+    "横向循环滚动",
+    "Logo 墙滚动",
+    "合作品牌滚动",
+    "文字走马灯"
+  ],
+  "human": {
+    "category_style": "柔和",
+    "one_liner": "名字和照片慢慢走过",
+    "preview_url": "/sku/marquee/demo.html"
+  },
+  "ai": {
+    "slot": "scroll",
+    "trigger": "页面加载后持续自动播放；鼠标悬停暂停；离屏时由父页暂停",
+    "states": {
+      "initial": "两条轨道（文字 / 产品缩略图）从起始位开始匀速移动",
+      "on": "内容复制两份无缝衔接，上行正向、下行反向",
+      "final": "循环无终态，悬停或离屏时冻结"
+    },
+    "visual_features": [
+      "无限循环",
+      "双轨反向",
+      "悬停暂停",
+      "无缝衔接"
+    ],
+    "use_when": [
+      "合作方与媒体字样",
+      "门店城市",
+      "重要通知条"
+    ],
+    "not_when": [
+      "需要逐条细读的信息",
+      "必须停留才有效的行动号召",
+      "一屏内已有多个动效"
+    ]
+  },
+  "source_url": "/sku/marquee/source.html",
+  "prompt_url": "/sku/marquee/prompt.md",
+  "prompt_text": "目标效果：名字和照片从右往左，一直慢慢走；视觉特征为 无限循环、双轨反向、悬停暂停、无缝衔接。\n触发条件：页面加载后持续自动播放；鼠标悬停暂停；离屏时由父页暂停；状态：两条轨道（文字 / 产品缩略图）从起始位开始匀速移动 → 内容复制两份无缝衔接，上行正向、下行反向 → 循环无终态，悬停或离屏时冻结。\n技术约束：单文件 HTML + 原生 CSS/JS，无框架、无外部字体、无外链 CDN、桌面端视口；效果由 重复两份内容的 flex 轨道 + @keyframes translateX(0 → -50%) + animation-play-state 暂停 驱动；需同时支持「被 iframe 嵌入时自动往返播放」与「独立打开时响应真实滚动 / 悬停」两种模式。\n视觉语境：虚构家具品牌「栖物 QIWU」——米白纸感底、白蜡木 / 亚麻 / 墨绿、朱砂点缀、8px 圆角、400/700 两档字重；宜家式「白底产品主图 + 生活场景图」交替，但只借鉴版式结构，不使用其图片或商标。使用自由许可家居摄影，逐图作者与许可证见 demo.json 的 assets[] 与 /attribution.md。\n输出格式：一个可直接打开运行的完整 HTML 文件，代码干净可整段复制。\n参考实现：/sku/marquee/source.html（仅供对齐效果，不要求逐行照抄）。",
+  "license": "代码 CC0-1.0；摄影素材逐项声明于 assets[]（Wikimedia Commons / CC0、CC BY 2.0，见 /attribution.md）",
+  "examples": [],
+  "assets": [
+    "chair-ebony",
+    "chair-basket",
+    "chair-wire",
+    "vase",
+    "lamp-white",
+    "table-oak"
+  ],
+  "order": 8,
+  "journey": "08 跑马灯 · 合作设计师 / 门店城市 / 媒体字样",
+  "viewport": "desktop-only",
+  "published_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "urls": {
+    "human": "/sku/marquee/",
+    "ai": "/sku/marquee/ai/",
+    "demo": "/sku/marquee/demo.html",
+    "json": "/sku/marquee/demo.json"
+  }
+}

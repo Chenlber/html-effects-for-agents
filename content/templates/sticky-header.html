@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栖物 QIWU · 叠峦椅产品页</title>
+{{KIT_CSS}}
+<style>
+  .q-stage{overflow:hidden}
+  .page{position:absolute;left:0;right:0;top:0;will-change:transform}
+  .q-top{position:relative;height:10%;background:var(--paper)}
+  .hero{height:46vh;display:flex;gap:5%;padding:3% 6% 0}
+  .hero .pic{flex:0 0 54%;border-radius:8px;background-image:url(../../assets/img/chair-ebony.webp);background-size:cover;background-position:center;background-color:#fffdf9}
+  .hero .txt{flex:1;padding-top:5%}
+  .hero .txt .q-title{font-size:clamp(36px,4.4vw,66px);margin-top:14px}
+  .hero .txt .q-sub{font-size:13px;margin-top:18px}
+  .hero .txt .price{margin-top:26px;font-size:20px;letter-spacing:.08em}
+  .hero .txt .price small{display:block;font-size:10px;letter-spacing:.2em;color:var(--ink2);margin-top:8px}
+  .subnav{position:relative;z-index:8;height:62px;display:flex;align-items:center;gap:5%;padding:0 6%;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:box-shadow .35s var(--ease),background .35s var(--ease)}
+  .subnav.stuck{background:rgba(251,248,241,.96);box-shadow:0 10px 26px rgba(34,42,38,.16)}
+  .subnav .name{font-size:15px;letter-spacing:.16em}
+  .subnav .name small{display:block;font-size:9px;letter-spacing:.24em;color:var(--ink2);margin-top:3px}
+  .subnav a{font-size:12px;letter-spacing:.16em;color:var(--ink2);text-decoration:none}
+  .subnav a.on{color:var(--vermilion)}
+  .subnav .buy{margin-left:auto;padding:9px 20px;border-radius:999px;background:var(--green);color:var(--paper);font-size:11px;letter-spacing:.16em}
+  .section{padding:4% 6%;display:flex;gap:5%;border-bottom:1px solid var(--line)}
+  .section .pic{flex:0 0 38%;height:230px;border-radius:8px;background-size:cover;background-position:center}
+  .section .txt{flex:1}
+  .section h2{font-size:22px;font-weight:400;letter-spacing:.14em;margin:6px 0 16px}
+  .section dl{display:grid;grid-template-columns:110px 1fr;gap:10px 18px;font-size:12px;line-height:1.7;margin:0}
+  .section dt{color:var(--ink2)}
+  .section dd{margin:0}
+</style>
+</head>
+<body>
+<div class="q-stage">
+  <div class="page" id="page">
+    <div class="q-top"><div class="q-brand">栖物<small>QIWU OBJECTS</small></div><div class="q-nav">器物　／　坐具　／　灯具</div><div class="q-issue">ISSUE 001 · 2026 秋</div></div>
+    <div class="hero">
+      <div class="pic q-photo"></div>
+      <div class="txt"><div class="q-kicker">SEAT 001 · NEW</div><h1 class="q-title">叠峦椅</h1><div class="q-sub">一层一层，把山坐进屋里。<br>白蜡木骨架，亚麻座面，手工髹漆。</div><div class="price">¥ 2,480<small>含配送与十年保修</small></div></div>
+    </div>
+    <div class="subnav" id="nav">
+      <div class="name">叠峦椅<small>QIWU / SEAT 001</small></div>
+      <a class="on" href="#spec">规格</a><a href="#material">材质</a><a href="#delivery">配送</a><a href="#care">保养</a>
+      <div class="buy">加入购物袋</div>
+    </div>
+    <div class="section"><div class="pic q-photo" style="background-image:url(../../assets/img/table-round.webp)"></div><div class="txt"><div class="q-kicker">01 / SPEC</div><h2>规格</h2><dl><dt>尺寸</dt><dd>W 560 × D 520 × H 780 mm</dd><dt>座高</dt><dd>450 mm</dd><dt>净重</dt><dd>5.2 kg</dd><dt>承重</dt><dd>120 kg</dd></dl></div></div>
+    <div class="section"><div class="pic q-photo" style="background-image:url(../../assets/img/room-white.webp)"></div><div class="txt"><div class="q-kicker">02 / MATERIAL</div><h2>材质</h2><dl><dt>骨架</dt><dd>FSC 认证白蜡木，顺纹开料</dd><dt>座面</dt><dd>比利时亚麻，可拆洗</dd><dt>涂装</dt><dd>水性漆三遍，哑光</dd></dl></div></div>
+  </div>
+  <!-- DEMO_ONLY_START -->
+  <div class="q-badge" id="badge">STICKY OFF</div>
+  <!-- DEMO_ONLY_END -->
+</div>
+<div class="q-scroll"></div>
+{{KIT_JS}}
+<script>
+  var page=document.getElementById('page'),nav=document.getElementById('nav'),badge=document.getElementById('badge');
+  DemoKit.start({
+    miniDuration:6400, reducedFrame:.7,
+    onFrame:function(p){
+      var H=window.innerHeight;
+      var travel=Math.min(1200,p*1400);
+      page.style.transform='translateY('+(-travel)+'px)';
+      var navY=H*0.10+H*0.46-travel;
+      var top=Math.round(H*0.10);
+      if(navY<top){
+        nav.style.transform='translateY('+(top-navY)+'px)';
+        nav.classList.add('stuck');
+      }else{
+        nav.style.transform='translateY(0)';
+        nav.classList.remove('stuck');
+      }
+      if(badge) badge.textContent=nav.classList.contains('stuck')?'STICKY ON':'STICKY OFF';
+    }
+  });
+</script>
+</body>
+</html>

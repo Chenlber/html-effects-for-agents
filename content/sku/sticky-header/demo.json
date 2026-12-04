@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "id": "sticky-header",
+  "slug": "sticky-header",
+  "name_term": "吸顶导航",
+  "name_human": "滚过头图，导航就钉在最上面",
+  "aliases": [
+    "吸顶导航",
+    "sticky header",
+    "position sticky",
+    "固定导航",
+    "滚动后固定顶部",
+    "MacBook 产品页导航",
+    "子导航吸顶"
+  ],
+  "human": {
+    "category_style": "克制",
+    "one_liner": "滚过头图，导航就钉住",
+    "preview_url": "/sku/sticky-header/demo.html"
+  },
+  "ai": {
+    "slot": "navigation",
+    "trigger": "页面滚动使子导航到达视口顶部（卡片预览内自动往返）",
+    "states": {
+      "initial": "子导航随内容一起上移，无投影",
+      "on": "到达阈值时反向抵消容器位移，钉在顶部并出现柔和投影",
+      "final": "保持吸顶，页面内容继续从下方穿过"
+    },
+    "visual_features": [
+      "吸顶",
+      "投影反馈",
+      "内容穿过",
+      "状态切换"
+    ],
+    "use_when": [
+      "长产品详情页",
+      "规格 / 参数分段",
+      "文档页章节导航"
+    ],
+    "not_when": [
+      "单屏落地页",
+      "导航项少于两个",
+      "全屏沉浸叙事"
+    ]
+  },
+  "source_url": "/sku/sticky-header/source.html",
+  "prompt_url": "/sku/sticky-header/prompt.md",
+  "prompt_text": "目标效果：滚过头图，导航就钉在最上面；视觉特征为 吸顶、投影反馈、内容穿过、状态切换。\n触发条件：页面滚动使子导航到达视口顶部（卡片预览内自动往返）；状态：子导航随内容一起上移，无投影 → 到达阈值时反向抵消容器位移，钉在顶部并出现柔和投影 → 保持吸顶，页面内容继续从下方穿过。\n技术约束：单文件 HTML + 原生 CSS/JS，无框架、无外部字体、无外链 CDN、桌面端视口；效果由 容器 translateY(-travel) 与子导航 translateY(+delta) 相互抵消，越过阈值加 .stuck 驱动；需同时支持「被 iframe 嵌入时自动往返播放」与「独立打开时响应真实滚动 / 悬停」两种模式。\n视觉语境：虚构家具品牌「栖物 QIWU」——米白纸感底、白蜡木 / 亚麻 / 墨绿、朱砂点缀、8px 圆角、400/700 两档字重；宜家式「白底产品主图 + 生活场景图」交替，但只借鉴版式结构，不使用其图片或商标。使用自由许可家居摄影，逐图作者与许可证见 demo.json 的 assets[] 与 /attribution.md。\n输出格式：一个可直接打开运行的完整 HTML 文件，代码干净可整段复制。\n参考实现：/sku/sticky-header/source.html（仅供对齐效果，不要求逐行照抄）。",
+  "license": "代码 CC0-1.0；摄影素材逐项声明于 assets[]（Wikimedia Commons / CC0、CC BY 2.0，见 /attribution.md）",
+  "examples": [],
+  "assets": [
+    "chair-ebony",
+    "table-round",
+    "room-white"
+  ],
+  "order": 6,
+  "journey": "06 详情页 · 规格 / 材质 / 配送导航吸顶加投影",
+  "viewport": "desktop-only",
+  "published_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "urls": {
+    "human": "/sku/sticky-header/",
+    "ai": "/sku/sticky-header/ai/",
+    "demo": "/sku/sticky-header/demo.html",
+    "json": "/sku/sticky-header/demo.json"
+  }
+}

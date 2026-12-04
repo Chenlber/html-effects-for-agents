@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.1",
+  "id": "scrollytelling",
+  "slug": "scrollytelling",
+  "name_term": "滚动叙事",
+  "name_human": "往下滚，一把椅子的故事一幕幕换",
+  "aliases": [
+    "滚动叙事",
+    "scrollytelling",
+    "滚动讲故事",
+    "分幕叙事",
+    "sticky 场景切换",
+    "插画式长页",
+    "滚动驱动章节"
+  ],
+  "human": {
+    "category_style": "克制",
+    "one_liner": "往下滚，故事一幕幕换",
+    "preview_url": "/sku/scrollytelling/demo.html"
+  },
+  "ai": {
+    "slot": "scroll",
+    "trigger": "整页滚动进度；卡片预览内自动往返循环",
+    "states": {
+      "initial": "第一幕「原木」全屏，章节指示停在 01",
+      "on": "滚动推进时相邻两幕交叉淡入淡出，章节标题与指示点同步切换",
+      "final": "第三幕「回到有光的屋里」定格，成品照片浮出"
+    },
+    "visual_features": [
+      "分幕叙事",
+      "交叉淡入",
+      "sticky 舞台",
+      "章节指示",
+      "进度映射"
+    ],
+    "use_when": [
+      "品牌工艺故事",
+      "产品来龙去脉",
+      "年度报告长页"
+    ],
+    "not_when": [
+      "需要跳跃式浏览的目录",
+      "信息密度高的表格",
+      "短落地页"
+    ]
+  },
+  "source_url": "/sku/scrollytelling/source.html",
+  "prompt_url": "/sku/scrollytelling/prompt.md",
+  "prompt_text": "目标效果：往下滚，一把椅子的故事一幕幕换；视觉特征为 分幕叙事、交叉淡入、sticky 舞台、章节指示、进度映射。\n触发条件：整页滚动进度；卡片预览内自动往返循环；状态：第一幕「原木」全屏，章节指示停在 01 → 滚动推进时相邻两幕交叉淡入淡出，章节标题与指示点同步切换 → 第三幕「回到有光的屋里」定格，成品照片浮出。\n技术约束：单文件 HTML + 原生 CSS/JS，无框架、无外部字体、无外链 CDN、桌面端视口；效果由 sticky 舞台 + scrollProgress 映射为 0..3 幕位，按距离计算每幕 opacity 与 scale 驱动；需同时支持「被 iframe 嵌入时自动往返播放」与「独立打开时响应真实滚动 / 悬停」两种模式。\n视觉语境：虚构家具品牌「栖物 QIWU」——米白纸感底、白蜡木 / 亚麻 / 墨绿、朱砂点缀、8px 圆角、400/700 两档字重；宜家式「白底产品主图 + 生活场景图」交替，但只借鉴版式结构，不使用其图片或商标。使用自由许可家居摄影，逐图作者与许可证见 demo.json 的 assets[] 与 /attribution.md。\n输出格式：一个可直接打开运行的完整 HTML 文件，代码干净可整段复制。\n参考实现：/sku/scrollytelling/source.html（仅供对齐效果，不要求逐行照抄）。",
+  "license": "代码 CC0-1.0；摄影素材逐项声明于 assets[]（Wikimedia Commons / CC0、CC BY 2.0，见 /attribution.md）",
+  "examples": [],
+  "assets": [
+    "wood-grain",
+    "craft",
+    "room-loft",
+    "chair-ebony"
+  ],
+  "order": 9,
+  "journey": "09 工艺故事 · 原木 → 打磨 → 成品三幕",
+  "viewport": "desktop-only",
+  "published_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "urls": {
+    "human": "/sku/scrollytelling/",
+    "ai": "/sku/scrollytelling/ai/",
+    "demo": "/sku/scrollytelling/demo.html",
+    "json": "/sku/scrollytelling/demo.json"
+  }
+}

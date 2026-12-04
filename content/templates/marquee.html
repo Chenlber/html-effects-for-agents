@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栖物 QIWU · 合作与门店</title>
+{{KIT_CSS}}
+<style>
+  .head{position:absolute;left:6%;top:20%;z-index:5}
+  .head .q-title{font-size:clamp(34px,4vw,60px);margin-top:14px}
+  .head .q-sub{font-size:13px;margin-top:16px}
+  .band{position:absolute;left:0;right:0;overflow:hidden;z-index:4}
+  .band.a{top:42%;height:15%;background:var(--green);border-top:1px solid var(--green);border-bottom:1px solid var(--green)}
+  .band.b{bottom:12%;height:22%;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .track{display:flex;width:max-content;height:100%;align-items:center;animation:slide 26s linear infinite}
+  .band.b .track{animation-duration:34s;animation-direction:reverse}
+  .band.a:hover .track,.band.b:hover .track{animation-play-state:paused}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .word{flex:0 0 auto;padding:0 2.2vw;font-size:clamp(17px,2vw,30px);letter-spacing:.14em;color:var(--paper);white-space:nowrap}
+  .word em{font-style:normal;color:#d9b58c;margin-left:2.2vw}
+  .tile{flex:0 0 13vw;height:74%;margin:0 .9vw;border-radius:6px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .tile span{position:absolute;left:9px;bottom:8px;padding:4px 8px;border-radius:3px;background:rgba(255,253,249,.9);font-size:9px;letter-spacing:.14em;color:var(--green)}
+  .q-top{background:transparent;border-bottom:0}
+  .q-foot{bottom:3%}
+</style>
+</head>
+<body>
+<div class="q-stage">
+  <div class="q-top"><div class="q-brand">栖物<small>QIWU OBJECTS</small></div><div class="q-nav">器物　／　坐具　／　灯具</div><div class="q-issue">ISSUE 001 · 2026 秋</div></div>
+  <div class="head"><div class="q-kicker">AROUND QIWU</div><h1 class="q-title">一起把日子做慢</h1><div class="q-sub">合作设计师、门店城市与媒体字样，从左往右慢慢走过。</div></div>
+  <div class="band a"><div class="track" id="trackA"></div></div>
+  <div class="band b"><div class="track" id="trackB"></div></div>
+  <div class="q-foot"><span>栖物 QIWU OBJECTS</span><span>MADE SLOWLY, KEPT LONG</span></div>
+  <!-- DEMO_ONLY_START -->
+  <div class="q-badge" id="badge">MARQUEE LIVE</div>
+  <!-- DEMO_ONLY_END -->
+</div>
+{{KIT_JS}}
+<script>
+  var words=['合作设计师 · 沈砚','合作设计师 · 林见','门店 · 深圳','门店 · 杭州','门店 · 成都','媒体 · 家居志','媒体 · 器物年鉴','工坊 · 苏州'];
+  var tiles=[
+    {img:'../../assets/img/chair-ebony.webp',name:'叠峦椅'},
+    {img:'../../assets/img/chair-basket.webp',name:'编篮椅'},
+    {img:'../../assets/img/chair-wire.webp',name:'线框椅'},
+    {img:'../../assets/img/vase.webp',name:'素瓶'},
+    {img:'../../assets/img/lamp-white.webp',name:'纸罩灯'},
+    {img:'../../assets/img/table-oak.webp',name:'长餐桌'}
+  ];
+  function buildText(){
+    return words.map(function(w){return '<div class="word">'+w+'<em>◆</em></div>';}).join('');
+  }
+  function buildTiles(){
+    return tiles.map(function(t){return '<div class="tile q-photo" style="background-image:url('+t.img+')"><span>'+t.name+'</span></div>';}).join('');
+  }
+  document.getElementById('trackA').innerHTML=buildText()+buildText();
+  document.getElementById('trackB').innerHTML=buildTiles()+buildTiles();
+  DemoKit.start({
+    miniDuration:6000, reducedFrame:.5,
+    progress:function(){return 0;},
+    onFrame:function(){}
+  });
+</script>
+</body>
+</html>

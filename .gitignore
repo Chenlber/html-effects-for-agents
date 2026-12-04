@@ -1,0 +1,12 @@
+# 构建产物：由 tools/build.py 从 content/ 重建，不入库
+/dist/
+
+# 发布快照与打包产物：含完整部署包与校验和，由 tools/release.sh 生成
+/releases/
+*.tar.gz
+
+# 本地备份与临时文件
+*.bak.*
+.DS_Store
+__pycache__/
+*.py[cod]

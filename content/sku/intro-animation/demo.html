@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栖物 QIWU · 进站开场</title>
+<style>
+/* 栖物 QIWU · 共用 design token。9 个 SKU 同一套色板 / 字重 / 圆角 / 缓动。 */
+:root{
+  --paper:#f2ede4; --card:#fbf8f1; --white:#fffdf9;
+  --ink:#222a26; --ink2:#6c736c; --green:#2f453c;
+  --wood:#b08b62; --vermilion:#b4503a;
+  --line:rgba(34,42,38,.14);
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.is-full body{overflow:visible}
+.q-stage{
+  position:relative;width:100%;height:100vh;overflow:hidden;
+  background-image:
+    linear-gradient(to right,rgba(34,42,38,.045) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(34,42,38,.045) 1px,transparent 1px);
+  background-size:42px 42px;
+}
+.is-full .q-stage{position:fixed;inset:0}
+.q-scroll{display:none}
+.is-full .q-scroll{display:block;height:260vh}
+.q-top{
+  position:absolute;left:0;right:0;top:0;height:10%;z-index:6;
+  display:flex;align-items:center;gap:3%;padding:0 6%;
+  border-bottom:1px solid var(--line);font-size:12px;background:rgba(242,237,228,.82);
+}
+.q-brand{font-size:19px;letter-spacing:.28em;font-weight:700}
+.q-brand small{display:block;font-weight:400;font-size:9px;letter-spacing:.42em;color:var(--ink2);margin-top:3px}
+.q-nav{color:var(--ink2);letter-spacing:.16em;font-size:11px}
+.q-issue{margin-left:auto;font-size:10px;letter-spacing:.2em;color:var(--vermilion)}
+.q-foot{position:absolute;left:6%;right:6%;bottom:3.5%;z-index:6;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.22em;color:var(--ink2)}
+.q-kicker{font-size:11px;letter-spacing:.3em;color:var(--vermilion)}
+.q-title{font-weight:400;letter-spacing:.1em;line-height:1.1;margin:0}
+.q-sub{color:var(--ink2);line-height:1.9;letter-spacing:.08em}
+.q-rule{width:64px;height:1px;background:var(--vermilion)}
+.q-plate{font-size:10px;letter-spacing:.22em;color:var(--green)}
+.q-plate b{display:block;margin-top:6px;font-size:17px;font-weight:400;letter-spacing:.14em}
+.q-photo{background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#e9e2d5}
+.q-badge{
+  position:absolute;right:3.5%;top:12%;z-index:7;padding:7px 12px;
+  border:1px solid rgba(34,42,38,.18);border-radius:999px;
+  background:rgba(242,237,228,.88);color:var(--green);
+  font-size:10px;letter-spacing:.16em;font-variant-numeric:tabular-nums;
+}
+.q-hint{font-size:10px;letter-spacing:.26em;color:var(--ink2)}
+.is-paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;animation-duration:.001ms!important}}
+
+</style>
+<style>
+  .scene{position:absolute;inset:0;background-image:url(../../assets/img/room-loft.webp);background-size:cover;background-position:center}
+  .scene::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(242,237,228,.92) 0%,rgba(242,237,228,.68) 42%,rgba(242,237,228,.05) 100%)}
+  .hero{position:absolute;left:6%;top:26%;z-index:2;width:44%}
+  .hero .q-title{font-size:clamp(48px,6vw,88px)}
+  .hero .q-sub{font-size:clamp(13px,1.3vw,19px);margin-top:22px}
+  .hero .q-rule{margin:34px 0 26px}
+  .product{position:absolute;right:6%;bottom:12%;z-index:3;width:26%;height:52%;background-image:url(../../assets/img/chair-ebony.webp);background-size:cover;background-position:center;border-radius:8px;box-shadow:0 22px 60px rgba(34,42,38,.16)}
+  .product .q-plate{position:absolute;left:16px;bottom:14px;background:rgba(255,253,249,.9);padding:9px 12px;border-radius:4px}
+  .intro{position:absolute;inset:0;z-index:8;background:var(--green);display:grid;place-items:center}
+  .intro .mark{position:relative;font-size:clamp(72px,10vw,150px);letter-spacing:.3em;font-weight:700;line-height:1.1;color:transparent;-webkit-text-stroke:1px rgba(242,237,228,.55)}
+  .intro .fill{position:absolute;inset:0;color:var(--paper);-webkit-text-stroke:0;clip-path:inset(0 100% 0 0)}
+  .intro .en{margin-top:20px;text-align:center;font-size:11px;letter-spacing:.5em;color:rgba(242,237,228,.62)}
+  .intro .bar{width:120px;height:1px;background:rgba(242,237,228,.35);margin:26px auto 0}
+  .intro .bar i{display:block;height:1px;background:var(--paper);width:0}
+  .q-top{z-index:9}
+</style>
+</head>
+<body>
+<div class="q-stage">
+  <div class="scene" id="scene"></div>
+  <div class="q-top"><div class="q-brand">栖物<small>QIWU OBJECTS</small></div><div class="q-nav">器物　／　坐具　／　灯具</div><div class="q-issue">ISSUE 001 · 2026 秋</div></div>
+  <div class="hero" id="hero">
+    <div class="q-kicker">NEW SEASON</div>
+    <h1 class="q-title">把日子<br>坐慢一点</h1>
+    <div class="q-rule"></div>
+    <div class="q-sub">白蜡木、亚麻与一点点光。<br>为长久使用而做的家具。</div>
+  </div>
+  <div class="product q-photo" id="product"><div class="q-plate">QIWU / SEAT 001<b>叠峦椅</b></div></div>
+  <div class="q-foot"><span>栖物 QIWU OBJECTS</span><span>MADE SLOWLY, KEPT LONG</span></div>
+  <div class="intro" id="intro">
+    <div>
+      <div class="mark" id="mark">栖物<span class="fill" id="fill">栖物</span></div>
+      <div class="en">QIWU OBJECTS · EST. 2019</div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+  <!-- DEMO_ONLY_START -->
+  <div class="q-badge" id="badge">INTRO 0%</div>
+  <!-- DEMO_ONLY_END -->
+</div>
+<script>
+/* 栖物 QIWU · demo 运行时：统一处理「卡片 iframe 自动往返」与「全屏真实滚动」双模式。
+   卡片内：p 为 0→1→0 的三角波；全屏：p 为真实滚动进度（可用 opts.progress 覆写）。
+   父页通过 postMessage('demo:play' / 'demo:pause') 控制离屏暂停。 */
+window.DemoKit = (function () {
+  'use strict';
+  var state = { mini: true, paused: false, reduced: false };
+
+  function scrollProgress() {
+    var se = document.scrollingElement || document.documentElement;
+    var y = window.scrollY || se.scrollTop || document.body.scrollTop || 0;
+    var max = Math.max(1, (se.scrollHeight || document.documentElement.scrollHeight) - window.innerHeight);
+    return Math.min(1, Math.max(0, y / max));
+  }
+
+  function start(opts) {
+    opts = opts || {};
+    var root = document.documentElement;
+    var forceFull = /[?&]full=1/.test(window.location.search);
+    var mini = forceFull ? false : (function () {
+      try { return window.self !== window.top; } catch (e) { return true; }
+    })();
+    state.mini = mini;
+    state.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    root.classList.add(mini ? 'is-mini' : 'is-full');
+
+    window.addEventListener('message', function (e) {
+      if (!e) return;
+      if (e.data === 'demo:pause') { state.paused = true; root.classList.add('is-paused'); }
+      else if (e.data === 'demo:play') { state.paused = false; root.classList.remove('is-paused'); }
+    });
+
+    var dur = opts.miniDuration || 5600;
+    var last = 0;
+    function frame(now) {
+      if (now - last >= 30) {
+        last = now;
+        var p;
+        if (mini) {
+          if (state.reduced) p = (opts.reducedFrame == null) ? 0.72 : opts.reducedFrame;
+          else { var t = (now % dur) / dur; p = t < 0.5 ? t * 2 : 2 - t * 2; }
+        } else {
+          p = opts.progress ? opts.progress() : scrollProgress();
+        }
+        if (!state.paused && opts.onFrame) {
+          opts.onFrame(p, { mini: mini, full: !mini, reduced: state.reduced, now: now });
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    return state;
+  }
+
+  return { start: start, scrollProgress: scrollProgress, state: state };
+})();
+
+</script>
+<script>
+  var intro=document.getElementById('intro'), fill=document.getElementById('fill'), bar=document.getElementById('bar');
+  var scene=document.getElementById('scene'), hero=document.getElementById('hero'), product=document.getElementById('product');
+  var badge=document.getElementById('badge');
+  var t0=performance.now();
+  DemoKit.start({
+    miniDuration:5200, reducedFrame:1,
+    progress:function(){ return Math.min(1,(performance.now()-t0)/2600); },
+    onFrame:function(p){
+      intro.style.transform='translateY('+(-p*100)+'%)';
+      intro.style.opacity=p>.92?(1-(p-.92)/.08):1;
+      fill.style.clipPath='inset(0 '+((1-Math.min(1,p/.55))*100)+'% 0 0)';
+      bar.style.width=(Math.min(1,p/.8)*100)+'%';
+      scene.style.transform='scale('+(1.09-p*.09)+')';
+      hero.style.transform='translateY('+((1-p)*26)+'px)';
+      hero.style.opacity=Math.min(1,p*2.2);
+      product.style.transform='translateY('+((1-p)*34)+'px)';
+      product.style.opacity=Math.min(1,p*2.2);
+      if(badge) badge.textContent='INTRO '+Math.round(p*100)+'%';
+    }
+  });
+</script>
+</body>
+</html>

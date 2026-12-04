@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.1",
+  "source": "Wikimedia Commons",
+  "policy": "自由许可素材（CC0 / CC BY 2.0）；逐 SKU 在 demo.json 的 assets[] 声明并署名",
+  "assets": {
+    "chair-ebony": {
+      "key": "chair-ebony",
+      "file": "content/assets/img/chair-ebony.webp",
+      "site_path": "/assets/img/chair-ebony.webp",
+      "title": "Black Eames Style Chair (Unsplash).jpg",
+      "creator": "Andrew Jasso andrewjasso",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Black_Eames_Style_Chair_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Black_Eames_Style_Chair_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        5062,
+        3493
+      ],
+      "credit": "Andrew Jasso andrewjasso / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 883,
+      "bytes": 44790
+    },
+    "chair-basket": {
+      "key": "chair-basket",
+      "file": "content/assets/img/chair-basket.webp",
+      "site_path": "/assets/img/chair-basket.webp",
+      "title": "Minimalist Basket Chair (Unsplash).jpg",
+      "creator": "Sarah Dorweiler sarahdorweiler",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Minimalist_Basket_Chair_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Minimalist_Basket_Chair_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        2309,
+        3200
+      ],
+      "credit": "Sarah Dorweiler sarahdorweiler / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 1774,
+      "bytes": 142774
+    },
+    "chair-wire": {
+      "key": "chair-wire",
+      "file": "content/assets/img/chair-wire.webp",
+      "site_path": "/assets/img/chair-wire.webp",
+      "title": "White room decoration (Unsplash).jpg",
+      "creator": "Breather breather",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:White_room_decoration_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/White_room_decoration_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        5760,
+        3840
+      ],
+      "credit": "Breather breather / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 853,
+      "bytes": 66470
+    },
+    "chair-detail": {
+      "key": "chair-detail",
+      "file": "content/assets/img/chair-detail.webp",
+      "site_path": "/assets/img/chair-detail.webp",
+      "title": "A seat at the table (Unsplash).jpg",
+      "creator": "Daria Nepriakhina epicantus",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A_seat_at_the_table_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/A_seat_at_the_table_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        3200,
+        1803
+      ],
+      "credit": "Daria Nepriakhina epicantus / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 721,
+      "bytes": 38264
+    },
+    "room-loft": {
+      "key": "room-loft",
+      "file": "content/assets/img/room-loft.webp",
+      "site_path": "/assets/img/room-loft.webp",
+      "title": "Minimal creative interior (Unsplash).jpg",
+      "creator": "Breather breather",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Minimal_creative_interior_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Minimal_creative_interior_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        5633,
+        3716
+      ],
+      "credit": "Breather breather / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 844,
+      "bytes": 61556
+    },
+    "room-white": {
+      "key": "room-white",
+      "file": "content/assets/img/room-white.webp",
+      "site_path": "/assets/img/room-white.webp",
+      "title": "White minimal interior (Unsplash).jpg",
+      "creator": "Breather breather",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:White_minimal_interior_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/White_minimal_interior_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        7360,
+        4912
+      ],
+      "credit": "Breather breather / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 854,
+      "bytes": 52638
+    },
+    "room-blue": {
+      "key": "room-blue",
+      "file": "content/assets/img/room-blue.webp",
+      "site_path": "/assets/img/room-blue.webp",
+      "title": "Living room (Unsplash).jpg",
+      "creator": "Jarosław Ceborski jarson",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Living_room_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        5346,
+        3568
+      ],
+      "credit": "Jarosław Ceborski jarson / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 854,
+      "bytes": 98632
+    },
+    "room-sun": {
+      "key": "room-sun",
+      "file": "content/assets/img/room-sun.webp",
+      "site_path": "/assets/img/room-sun.webp",
+      "title": "Furnitures in the sunlight (Unsplash).jpg",
+      "creator": "Harry Tang anthrax_thy",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Furnitures_in_the_sunlight_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Furnitures_in_the_sunlight_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        6774,
+        4492
+      ],
+      "credit": "Harry Tang anthrax_thy / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 849,
+      "bytes": 86378
+    },
+    "room-sofa": {
+      "key": "room-sofa",
+      "file": "content/assets/img/room-sofa.webp",
+      "site_path": "/assets/img/room-sofa.webp",
+      "title": "Cozy interior with a sofa (Unsplash).jpg",
+      "creator": "Breather breather",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Cozy_interior_with_a_sofa_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Cozy_interior_with_a_sofa_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        7360,
+        4912
+      ],
+      "credit": "Breather breather / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 854,
+      "bytes": 31108
+    },
+    "table-round": {
+      "key": "table-round",
+      "file": "content/assets/img/table-round.webp",
+      "site_path": "/assets/img/table-round.webp",
+      "title": "Round table in a bright room (Unsplash).jpg",
+      "creator": "Nirzar Pangarkar nirzar",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Round_table_in_a_bright_room_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Round_table_in_a_bright_room_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        5000,
+        3333
+      ],
+      "credit": "Nirzar Pangarkar nirzar / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 853,
+      "bytes": 53572
+    },
+    "table-oak": {
+      "key": "table-oak",
+      "file": "content/assets/img/table-oak.webp",
+      "site_path": "/assets/img/table-oak.webp",
+      "title": "Wooden table and chairs (Unsplash).jpg",
+      "creator": "Breather breather",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Wooden_table_and_chairs_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Wooden_table_and_chairs_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        7257,
+        4843
+      ],
+      "credit": "Breather breather / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 854,
+      "bytes": 37244
+    },
+    "wood-grain": {
+      "key": "wood-grain",
+      "file": "content/assets/img/wood-grain.webp",
+      "site_path": "/assets/img/wood-grain.webp",
+      "title": "Pressed pine wood grain and texture close up.jpg",
+      "creator": "Kurt Kaiser",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Pressed_pine_wood_grain_and_texture_close_up.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Pressed_pine_wood_grain_and_texture_close_up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        4608,
+        3456
+      ],
+      "credit": "Kurt Kaiser / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 960,
+      "bytes": 221754
+    },
+    "vase": {
+      "key": "vase",
+      "file": "content/assets/img/vase.webp",
+      "site_path": "/assets/img/vase.webp",
+      "title": "Minimal flower vase (Unsplash).jpg",
+      "creator": "Imani Clovis imaniclovis",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Minimal_flower_vase_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Minimal_flower_vase_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        3571,
+        5983
+      ],
+      "credit": "Imani Clovis imaniclovis / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 2145,
+      "bytes": 189912
+    },
+    "lamp-white": {
+      "key": "lamp-white",
+      "file": "content/assets/img/lamp-white.webp",
+      "site_path": "/assets/img/lamp-white.webp",
+      "title": "Bulb in white lamp and room (Unsplash).jpg",
+      "creator": "Siarhei Horbach horbach",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bulb_in_white_lamp_and_room_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Bulb_in_white_lamp_and_room_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        3000,
+        2000
+      ],
+      "credit": "Siarhei Horbach horbach / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 853,
+      "bytes": 24520
+    },
+    "lamp-warm": {
+      "key": "lamp-warm",
+      "file": "content/assets/img/lamp-warm.webp",
+      "site_path": "/assets/img/lamp-warm.webp",
+      "title": "Warm light in the dining room (Unsplash).jpg",
+      "creator": "eberhard grossgasteiger eberhardgross",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Warm_light_in_the_dining_room_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Warm_light_in_the_dining_room_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        5596,
+        3800
+      ],
+      "credit": "eberhard grossgasteiger eberhardgross / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 869,
+      "bytes": 14270
+    },
+    "craft": {
+      "key": "craft",
+      "file": "content/assets/img/craft.webp",
+      "site_path": "/assets/img/craft.webp",
+      "title": "Craftsman shaping wooden details in workshop closeup.jpg",
+      "creator": "Shixart1985",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Craftsman_shaping_wooden_details_in_workshop_closeup.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Craftsman_shaping_wooden_details_in_workshop_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        4024,
+        6048
+      ],
+      "credit": "Shixart1985 / CC BY 2.0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 1924,
+      "bytes": 89152
+    },
+    "sofa-red": {
+      "key": "sofa-red",
+      "file": "content/assets/img/sofa-red.webp",
+      "site_path": "/assets/img/sofa-red.webp",
+      "title": "Coffee tables in front of a comfy sofa (Unsplash).jpg",
+      "creator": "Sophia Baboolal sophiababoolal",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Coffee_tables_in_front_of_a_comfy_sofa_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Coffee_tables_in_front_of_a_comfy_sofa_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        4000,
+        2857
+      ],
+      "credit": "Sophia Baboolal sophiababoolal / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 914,
+      "bytes": 57702
+    },
+    "corner-green": {
+      "key": "corner-green",
+      "file": "content/assets/img/corner-green.webp",
+      "site_path": "/assets/img/corner-green.webp",
+      "title": "Green living room corner (Unsplash).jpg",
+      "creator": "Brina Blum brina_blum",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Green_living_room_corner_(Unsplash).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Green_living_room_corner_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "original_size": [
+        3396,
+        5094
+      ],
+      "credit": "Brina Blum brina_blum / CC0 / Wikimedia Commons",
+      "width": 1280,
+      "height": 1920,
+      "bytes": 502540
+    }
+  }
+}

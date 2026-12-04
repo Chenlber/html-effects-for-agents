@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "id": "mask-reveal",
+  "slug": "mask-reveal",
+  "name_term": "遮罩展开",
+  "name_human": "像拉开帘子，新品一点点露出来",
+  "aliases": [
+    "遮罩展开",
+    "mask reveal",
+    "clip-path 揭幕",
+    "新品揭幕",
+    "帘子展开",
+    "图片从左往右露出",
+    "内容逐渐显露的转场"
+  ],
+  "human": {
+    "category_style": "张扬",
+    "one_liner": "像拉开帘子，新品露出来",
+    "preview_url": "/sku/mask-reveal/demo.html"
+  },
+  "ai": {
+    "slot": "transition",
+    "trigger": "整页滚动进度；卡片预览内为自动往返循环",
+    "states": {
+      "initial": "产品画面被裁切边界完全遮住，只见白底占位",
+      "on": "裁切右边界随进度由左向右移动，产品逐列露出",
+      "final": "裁切归零，完整白底产品图定格，帘边淡出"
+    },
+    "visual_features": [
+      "揭幕感",
+      "方向性展开",
+      "内容逐列露出",
+      "仪式感",
+      "白底产品图"
+    ],
+    "use_when": [
+      "新品发布页",
+      "章节转场",
+      "产品图揭晓",
+      "品牌首屏"
+    ],
+    "not_when": [
+      "关键信息需立即可读的页面",
+      "同一屏重复使用",
+      "表单与操作区"
+    ]
+  },
+  "source_url": "/sku/mask-reveal/source.html",
+  "prompt_url": "/sku/mask-reveal/prompt.md",
+  "prompt_text": "目标效果：像拉开帘子，新品一点点露出来；视觉特征为 揭幕感、方向性展开、内容逐列露出、仪式感、白底产品图。\n触发条件：整页滚动进度；卡片预览内为自动往返循环；状态：产品画面被裁切边界完全遮住，只见白底占位 → 裁切右边界随进度由左向右移动，产品逐列露出 → 裁切归零，完整白底产品图定格，帘边淡出。\n技术约束：单文件 HTML + 原生 CSS/JS，无框架、无外部字体、无外链 CDN、桌面端视口；效果由 clip-path: inset(0 X% 0 0) 的右边界随进度变化驱动，不依赖整块透明度 驱动；需同时支持「被 iframe 嵌入时自动往返播放」与「独立打开时响应真实滚动 / 悬停」两种模式。\n视觉语境：虚构家具品牌「栖物 QIWU」——米白纸感底、白蜡木 / 亚麻 / 墨绿、朱砂点缀、8px 圆角、400/700 两档字重；宜家式「白底产品主图 + 生活场景图」交替，但只借鉴版式结构，不使用其图片或商标。使用自由许可家居摄影，逐图作者与许可证见 demo.json 的 assets[] 与 /attribution.md。\n输出格式：一个可直接打开运行的完整 HTML 文件，代码干净可整段复制。\n参考实现：/sku/mask-reveal/source.html（仅供对齐效果，不要求逐行照抄）。",
+  "license": "代码 CC0-1.0；摄影素材逐项声明于 assets[]（Wikimedia Commons / CC0、CC BY 2.0，见 /attribution.md）",
+  "examples": [],
+  "assets": [
+    "chair-ebony"
+  ],
+  "order": 7,
+  "journey": "07 揭幕 · 新品「叠峦椅」从遮罩中展开",
+  "viewport": "desktop-only",
+  "published_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "urls": {
+    "human": "/sku/mask-reveal/",
+    "ai": "/sku/mask-reveal/ai/",
+    "demo": "/sku/mask-reveal/demo.html",
+    "json": "/sku/mask-reveal/demo.json"
+  }
+}
